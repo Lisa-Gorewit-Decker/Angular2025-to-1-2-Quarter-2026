@@ -25,13 +25,13 @@
     "zone.js": "~0.16.0"
   },
   "devDependencies": {
+    "@angular/build": "^22.2.3",
     "@angular/cli": "^22.2.5",
     "@angular/compiler-cli": "^22.2.3",
-    "typescript": "~6.0.3",
-    "@angular/build": "^22.2.3",
-    "vitest": "^5.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
-    "@vitest/coverage-v8": "^5.0.5"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@angular/build": {
