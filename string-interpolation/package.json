@@ -10,7 +10,7 @@
   },
   "private": true,
   "overrides": {
-    "vite": "8.3.3"
+    "vite": "8.3.7"
   },
   "dependencies": {
     "@angular/animations": "^22.2.2",
