@@ -32,8 +32,6 @@
   "devDependencies": {
     "@angular/cli": "^22.2.5",
     "@angular/compiler-cli": "^22.2.3",
-    "bootstrap": "^5.3.3",
-    "bootstrap-icons": "^1.10.5",
     "typescript": "~6.0.3",
     "@angular/build": "^22.2.3",
     "vitest": "^5.0.5",
