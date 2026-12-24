@@ -17,9 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         # Only Angular sub-projects whose tests currently build and run
-        # successfully (verified locally with `npm ci && ng test
-        # --code-coverage`) are included here. Several other sub-projects in
-        # this repository have pre-existing, unrelated issues (broken
+        # successfully (verified locally with `npm ci && ng test --no-watch
+        # --coverage --coverage-reporters=cobertura`) are included here.
+        # Several other sub-projects have pre-existing, unrelated issues (broken
         # peer-dependency trees or broken spec files) that prevent them from
         # producing a trustworthy coverage report.
         project:
@@ -34,8 +34,9 @@ jobs:
           - string-interpolation
     steps:
       - name: Checkout repository
-uses: actions/checkout@v7
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node.js
@@ -51,18 +52,15 @@ uses: actions/checkout@v7
       - name: Run tests with coverage
         shell: bash
         working-directory: ${{ matrix.project }}
-        # Some sub-projects have pre-existing failing assertions unrelated to
-        # coverage collection; karma still emits the cobertura report before
-        # exiting non-zero, so the job should not be failed by test failures.
         continue-on-error: true
-        run: npx ng test --no-watch --no-progress --browsers=ChromeHeadlessCI
+        run: npx ng test --no-watch --coverage --coverage-reporters=cobertura
 
       - name: Upload coverage artifact
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report-typescript-${{ matrix.project }}
-path: ${{ matrix.project }}/coverage/${{ matrix.project }}/cobertura-coverage.xml
+          path: ${{ matrix.project }}/coverage/${{ matrix.project }}/cobertura-coverage.xml
           if-no-files-found: error
 
   upload-coverage-typescript:
@@ -75,6 +73,8 @@ path: ${{ matrix.project }}/coverage/${{ matrix.project }}/cobertura-coverage.xm
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Download coverage artifacts
         uses: actions/download-artifact@v8
