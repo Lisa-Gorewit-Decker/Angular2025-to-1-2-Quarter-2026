@@ -25,6 +25,16 @@ updates:
           - "@angular/*"
           - "@angular-devkit/*"
           - "@schematics/angular"
+      # @vitest/coverage-v8 requires the exact same vitest version, so bump them together.
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      # Remaining minor/patch updates: one PR per project instead of one per package.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # Angular 22 requires TypeScript >=6.0 <6.1; relax this when upgrading Angular.
       - dependency-name: "typescript"
