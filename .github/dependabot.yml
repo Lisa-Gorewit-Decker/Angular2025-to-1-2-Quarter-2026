@@ -19,3 +19,9 @@ updates:
       prefix: "deps(npm):"
     open-pull-requests-limit: 5
     versioning-strategy: "increase-if-necessary"
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+          - "@schematics/angular"
