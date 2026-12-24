@@ -25,3 +25,7 @@ updates:
           - "@angular/*"
           - "@angular-devkit/*"
           - "@schematics/angular"
+    ignore:
+      # Angular 22 requires TypeScript >=6.0 <6.1; relax this when upgrading Angular.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
