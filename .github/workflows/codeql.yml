@@ -18,6 +18,7 @@ on:
     branches: [ "main" ]
   schedule:
     - cron: '44 14 * * 3'
+  workflow_dispatch:
 
 jobs:
   analyze:
